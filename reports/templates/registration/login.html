@@ -1,0 +1,13 @@
+{% extends 'reports/base.html' %}
+{% block title %}Log in | Paper Trail{% endblock %}
+{% block main %}
+<form class="sheet narrow" method="post">
+  {% csrf_token %}
+  <h1>Log in</h1>
+  {{ form.non_field_errors }}
+  {% for field in form %}<div class="field">{{ field.as_field_group }}</div>
+  {% endfor %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button>Log in</button>
+</form>
+{% endblock %}

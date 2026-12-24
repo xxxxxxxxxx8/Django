@@ -1,0 +1,15 @@
+{% extends 'reports/base.html' %}
+{% block title %}{% if report.pk %}Edit the report{% else %}Write a report{% endif %} | Paper Trail{% endblock %}
+{% block main %}
+<h1>{% if report.pk %}Edit the report{% else %}Write a report{% endif %}</h1>
+<form class="sheet" method="post">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for field in form %}<div class="field">{{ field.as_field_group }}</div>
+  {% endfor %}
+  <div class="actions">
+    <button>Save the draft</button>
+    <a href="{% if report.pk %}{{ report.get_absolute_url }}{% else %}{% url 'index' %}{% endif %}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

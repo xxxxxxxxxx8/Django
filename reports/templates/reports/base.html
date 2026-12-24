@@ -1,0 +1,26 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Paper Trail{% endblock %}</title>
+  <link rel="icon" href="{% static 'reports/icon.svg' %}">
+  <link rel="stylesheet" href="{% static 'reports/style.css' %}">
+</head>
+<body>
+  <header>
+    <a class="brand" href="{% url 'index' %}">Paper Trail</a>
+    {% if user.is_authenticated %}
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <span>{{ user.get_username }}</span>
+      <button class="link">Log out</button>
+    </form>
+    {% endif %}
+  </header>
+  <main>
+    {% for message in messages %}<p class="notice" role="alert">{{ message }}</p>{% endfor %}
+    {% block main %}{% endblock %}
+  </main>
+</body>
+</html>

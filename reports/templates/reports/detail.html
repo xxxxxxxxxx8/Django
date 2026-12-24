@@ -1,0 +1,25 @@
+{% extends 'reports/base.html' %}
+{% block title %}{{ report.title }} | Paper Trail{% endblock %}
+{% block main %}
+<p><a href="{% url 'index' %}">All reports</a></p>
+<article class="sheet">
+  <p class="stamp {{ report.status }}">{{ report.get_status_display }}</p>
+  <h1>{{ report.title }}</h1>
+  <p class="facts">{{ report.target }}<br>{{ report.get_severity_display }} severity, last changed {{ report.updated|date:'j F Y' }}</p>
+  {% for label, text in report.sections %}
+  <h2>{{ label }}</h2>
+  {% if text %}<p class="text">{{ text }}</p>{% else %}<p class="faint">Not written yet.</p>{% endif %}
+  {% endfor %}
+</article>
+<div class="actions">
+  {% for status in report.next_steps %}
+  <form method="post" action="{% url 'move' report.pk %}">
+    {% csrf_token %}
+    <button name="status" value="{{ status.value }}">Mark as {{ status.label|lower }}</button>
+  </form>
+  {% endfor %}
+  {% if not report.locked %}<a class="button quiet" href="{% url 'edit' report.pk %}">Edit</a>{% endif %}
+  <a class="button quiet" href="{% url 'export' report.pk %}">Download as Markdown</a>
+  <a href="{% url 'delete' report.pk %}">Delete</a>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'reports/base.html' %}
+{% block main %}
+<div class="heading">
+  <h1>Your reports</h1>
+  <a class="button" href="{% url 'new' %}">Write a report</a>
+</div>
+<nav class="tabs" aria-label="Filter by status">
+  <a href="{% url 'index' %}"{% if not chosen %} aria-current="page"{% endif %}>All <span>{{ total }}</span></a>
+  {% for value, label, count in tabs %}
+  <a href="?status={{ value }}"{% if chosen == value %} aria-current="page"{% endif %}>{{ label }} <span>{{ count }}</span></a>
+  {% endfor %}
+</nav>
+<div class="sheet filed">
+  {% if reports %}
+  <table>
+    <thead>
+      <tr><th scope="col">Report</th><th scope="col">Severity</th><th scope="col">Status</th><th scope="col">Last change</th></tr>
+    </thead>
+    <tbody>
+      {% for report in reports %}
+      <tr>
+        <td><a href="{{ report.get_absolute_url }}">{{ report.title }}</a><small>{{ report.target }}</small></td>
+        <td class="severity-{{ report.severity }}">{{ report.get_severity_display }}</td>
+        <td>{{ report.get_status_display }}</td>
+        <td>{{ report.updated|date:'j M Y' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% elif total %}
+  <p>Nothing filed here.</p>
+  {% else %}
+  <p>The desk is empty. <a href="{% url 'new' %}">Write your first report</a> and it will be filed here.</p>
+  {% endif %}
+</div>
+{% endblock %}

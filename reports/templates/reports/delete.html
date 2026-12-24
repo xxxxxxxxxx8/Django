@@ -1,0 +1,13 @@
+{% extends 'reports/base.html' %}
+{% block title %}Delete the report | Paper Trail{% endblock %}
+{% block main %}
+<form class="sheet" method="post">
+  {% csrf_token %}
+  <h1>Delete this report?</h1>
+  <p>“{{ report.title }}” will be gone for good. There is no copy.</p>
+  <div class="actions">
+    <button class="danger">Delete the report</button>
+    <a href="{{ report.get_absolute_url }}">Keep it</a>
+  </div>
+</form>
+{% endblock %}
