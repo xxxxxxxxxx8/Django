@@ -1,6 +1,12 @@
+import json
+import os
+import subprocess
+import sys
+
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.management import CommandError, call_command
-from django.test import Client, TestCase, override_settings
+from django.test import Client, SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
 
 from .models import Report
@@ -120,3 +126,21 @@ class ReportTests(TestCase):
     def test_demo_account_is_refused_on_a_public_server(self):
         with self.assertRaises(CommandError):
             call_command('demo')
+
+
+class BrowserVersionTests(SimpleTestCase):
+    def ask(self, *request):
+        code = 'import browser, sys; print(browser.answer(*sys.argv[1:]))'
+        env = {**os.environ, 'PYTHONPATH': os.pathsep.join([str(settings.BASE_DIR), str(settings.BASE_DIR / 'web')])}
+        command = [sys.executable, '-c', code, *request]
+        return json.loads(subprocess.run(command, env=env, capture_output=True, text=True, check=True).stdout)
+
+    def test_front_page_lists_the_demo_reports(self):
+        reply = self.ask('GET', '/', '')
+        self.assertEqual((reply['method'], reply['path'], reply['note']), ('GET', '/', ''))
+        self.assertIn('Any customer can open any invoice', reply['html'])
+
+    def test_download(self):
+        reply = self.ask('GET', '/1/export/', '')
+        self.assertEqual(reply['file'], 'any-customer-can-open-any-invoice.md')
+        self.assertTrue(reply['text'].startswith('# Any customer can open any invoice'))

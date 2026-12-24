@@ -2,13 +2,15 @@
 
 A private desk for bug reports, written in Django. Draft a finding, send it, and follow it until somebody fixes it.
 
+**[Try it in your browser](https://xxxxxxxxxx8.github.io/Django/)**, with a few sample reports. What you write stays in your own tab.
+
 ![A finished report with a green stamp that says accepted.](docs/report.png)
 
 It won't let a report go out half done: without a summary, steps and impact, it stays a draft. Once a report is sent, its text is locked, so your copy always matches what the company read. Any report downloads as Markdown, ready to paste into a bug bounty form or an email.
 
 ![The list of reports, filed under tabs for each status.](docs/list.png)
 
-## Try it
+## Run it
 
 You need Python 3.10 or newer.
 
@@ -42,6 +44,17 @@ The [tests](reports/tests.py) try to break each of these rules. Run them with `p
 ## Putting it online
 
 Leave `DJANGO_DEBUG` unset and give it a `DJANGO_SECRET_KEY` and `DJANGO_ALLOWED_HOSTS`. It then insists on HTTPS and secure cookies, and it won't start without the key. Login attempts are not limited, so keep it behind a VPN or a proxy that does that.
+
+## The browser version
+
+The demo is the same Django code. [Pyodide](https://pyodide.org/), a Python that runs in the browser, answers every request inside the tab, so there is no server and nothing is stored. To build it and try it on your own machine:
+
+```sh
+web/build.sh
+python3 -m http.server --directory site
+```
+
+`web/publish.sh` puts the result on GitHub Pages.
 
 ## Further reading
 
