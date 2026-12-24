@@ -54,7 +54,7 @@ a { color: var(--link); }
 .sheet.filed { border-top-left-radius: 0; padding: .5rem clamp(1rem, 3vw, 1.75rem) 1rem; }
 .sheet.narrow { max-width: 24rem; margin: 8vh auto 0; }
 
-.tabs { display: flex; gap: .25rem; overflow-x: auto; }
+.tabs { display: flex; gap: .25rem; overflow: auto hidden; scrollbar-width: none; }
 .tabs a {
   flex: none;
   position: relative;

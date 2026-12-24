@@ -86,6 +86,7 @@ iframe.next { visibility: hidden; }
 :focus-visible { outline: 3px solid #92b8ff; outline-offset: 2px; }
 
 @media (max-width: 40rem) {
-  header { padding: .6rem 1rem; }
+  header { padding: .5rem 1rem; font-size: .9375rem; }
   #state { flex-basis: 100%; }
+  :root[data-ready] #state { display: none; }
 }
