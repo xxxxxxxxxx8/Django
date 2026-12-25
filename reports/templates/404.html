@@ -1,0 +1,6 @@
+{% extends 'reports/base.html' %}
+{% block title %}No such page | Paper Trail{% endblock %}
+{% block main %}
+<h1>There is no page at this address</h1>
+<p>Maybe the report was deleted. <a href="{% url 'index' %}">See all your reports</a></p>
+{% endblock %}

@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -123,6 +124,14 @@ class ReportTests(TestCase):
     def test_strange_ids_are_not_found(self):
         self.assertEqual(self.client.get(f'/{"9" * 40}/').status_code, 404)
 
+    def test_missing_page_leads_back_and_gives_nothing_away(self):
+        self.client.force_login(self.mallory)
+        foreign = self.client.get(self.url('report'))
+        self.assertContains(foreign, 'There is no page at this address', status_code=404)
+        self.assertContains(foreign, f'<a href="{reverse("index")}">See all your reports</a>', status_code=404, html=True)
+        # Each page has a new CSRF token, which says nothing about the report.
+        self.assertHTMLEqual(*(re.sub('value="[^"]+"', '', page.text) for page in (foreign, self.client.get('/12345/'))))
+
     def test_demo_account_is_refused_on_a_public_server(self):
         with self.assertRaises(CommandError):
             call_command('demo')
@@ -139,6 +148,11 @@ class BrowserVersionTests(SimpleTestCase):
         reply = self.ask('GET', '/', '')
         self.assertEqual((reply['method'], reply['path'], reply['note']), ('GET', '/', ''))
         self.assertIn('Any customer can open any invoice', reply['html'])
+
+    def test_missing_report_shows_no_debug_page(self):
+        reply = self.ask('GET', '/99/', '')
+        self.assertIn('There is no page at this address', reply['html'])
+        self.assertNotIn('DEBUG', reply['html'])
 
     def test_download(self):
         reply = self.ask('GET', '/1/export/', '')

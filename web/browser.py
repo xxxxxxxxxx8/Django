@@ -26,6 +26,8 @@ FORM = 'application/x-www-form-urlencoded'
 note = io.StringIO()
 call_command('migrate', verbosity=0)
 call_command('demo', stdout=note)
+# The demo command insists on debug mode. From here on, errors should look as they do on a real server.
+settings.DEBUG = False
 client = Client(enforce_csrf_checks=True, SERVER_NAME='127.0.0.1', SERVER_PORT='8000')
 client.force_login(get_user_model().objects.get(username='demo'))
 
