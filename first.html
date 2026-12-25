@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper Trail</title>
+  <link rel="icon" href="/static/reports/icon.svg">
+  <link rel="stylesheet" href="/static/reports/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Paper Trail</a>
+    
+    <form method="post" action="/logout/">
+      <input type="hidden" name="csrfmiddlewaretoken" value="apsgXtesRiB5CZOGhMLGVYZ1I3VhIYLdZ1iM61D4BbgTWs8i75feAx729Ml9pyRb">
+      <span>demo</span>
+      <button class="link">Log out</button>
+    </form>
+    
+  </header>
+  <main>
+    
+    
+<div class="heading">
+  <h1>Your reports</h1>
+  <a class="button" href="/new/">Write a report</a>
+</div>
+<nav class="tabs" aria-label="Filter by status">
+  <a href="/" aria-current="page">All <span>5</span></a>
+  
+  <a href="?status=draft">Draft <span>1</span></a>
+  
+  <a href="?status=sent">Sent <span>1</span></a>
+  
+  <a href="?status=accepted">Accepted <span>1</span></a>
+  
+  <a href="?status=fixed">Fixed <span>1</span></a>
+  
+  <a href="?status=closed">Closed <span>1</span></a>
+  
+</nav>
+<div class="sheet filed">
+  
+  <table>
+    <thead>
+      <tr><th scope="col">Report</th><th scope="col">Severity</th><th scope="col">Status</th><th scope="col">Last change</th></tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td><a href="/1/">Any customer can open any invoice</a><small>shop.example.com</small></td>
+        <td class="severity-3">High</td>
+        <td>Accepted</td>
+        <td>25 Dec 2026</td>
+      </tr>
+      
+      <tr>
+        <td><a href="/2/">Profile form accepts a role field</a><small>api.example.com</small></td>
+        <td class="severity-4">Critical</td>
+        <td>Draft</td>
+        <td>16 Dec 2026</td>
+      </tr>
+      
+      <tr>
+        <td><a href="/3/">Password reset link works more than once</a><small>accounts.example.com</small></td>
+        <td class="severity-2">Medium</td>
+        <td>Sent</td>
+        <td>7 Dec 2026</td>
+      </tr>
+      
+      <tr>
+        <td><a href="/4/">Comments run JavaScript for every visitor</a><small>blog.example.com</small></td>
+        <td class="severity-3">High</td>
+        <td>Fixed</td>
+        <td>28 Nov 2026</td>
+      </tr>
+      
+      <tr>
+        <td><a href="/5/">Error page shows the server version</a><small>www.example.com</small></td>
+        <td class="severity-1">Low</td>
+        <td>Closed</td>
+        <td>19 Nov 2026</td>
+      </tr>
+      
+    </tbody>
+  </table>
+  
+</div>
+
+  </main>
+</body>
+</html>
+
