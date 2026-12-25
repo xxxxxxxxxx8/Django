@@ -5,7 +5,10 @@ const toast = document.querySelector('#toast');
 const site = new URL('.', location.href).href;
 const python = new Worker('worker.js', { type: 'module' });
 const waiting = new Map();
+// These pages were drawn when the site was built, so visitors can read before Python is ready.
+const pages = fetch('pages.json').then(reply => reply.json()).catch(() => ({}));
 let current = location.hash.slice(1) || '/';
+let ready = false;
 let count = 0;
 
 // Runs inside the app's own frame. The frame has no origin, so messages are its only way out.
@@ -78,15 +81,21 @@ function say(title, text) {
 }
 
 async function visit(method, target, body = '', remember = true) {
-  const [path, anchor] = target.split('#');
-  let reply;
-  holder.ariaBusy = 'true';
-  try {
-    reply = await ask(method, path || current, body);
-  } catch (error) {
-    return say('That request failed', error);
-  } finally {
-    holder.ariaBusy = String(waiting.size > 0);
+  const url = new URL(target, address.dataset.host + current);
+  const path = url.pathname + url.search;
+  const anchor = url.hash.slice(1);
+  const html = method === 'GET' && !ready && (await pages)[path];
+  let reply = { method, path, html };
+  if (!html) {
+    holder.ariaBusy = 'true';
+    if (!ready) state.textContent = state.dataset.wait;
+    try {
+      reply = await ask(method, path, body);
+    } catch (error) {
+      return say('That request failed', error);
+    } finally {
+      holder.ariaBusy = String(waiting.size > 0);
+    }
   }
   if (reply.file) return save(reply.file, reply.text);
   toast.hidden = true;
@@ -118,9 +127,10 @@ python.addEventListener('message', ({ data }) => {
     waiting.delete(data.id);
     data.error ? reject(data.error) : resolve(data.reply);
   } else if (data.started) {
-    state.textContent = state.dataset.ready;
+    ready = state.hidden = true;
+    document.documentElement.dataset.ready = '';
   } else {
-    state.textContent = `Python could not start in this browser: ${data.failed}`;
+    state.textContent = `Python could not start in this browser, so you can read but not send anything. ${data.failed}`;
   }
 });
 
@@ -128,8 +138,5 @@ python.addEventListener('error', () => {
   state.textContent = 'Python could not be downloaded. Check your connection, then reload the page.';
 });
 
-// The front page is ready before Python is. A click on it waits in line until the app can answer.
 address.textContent = address.dataset.host + current;
-if (current === '/') show(await (await fetch('first.html')).text());
-visit('GET', current, '', false).then(() => { document.documentElement.dataset.ready = ''; });
-holder.ariaBusy = String(current !== '/');
+visit('GET', current, '', false);

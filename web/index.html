@@ -6,6 +6,7 @@
   <title>Paper Trail, live</title>
   <meta name="description" content="A private desk for bug reports, running inside your own browser tab.">
   <link rel="icon" href="static/reports/icon.svg">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="page.js"></script>
 </head>
@@ -14,12 +15,12 @@
     <p>This demo runs inside your browser tab. What you write stays here and is gone when you close it.</p>
     <div>
       <code id="address" data-host="http://127.0.0.1:8000"></code>
-      <span id="state" role="status" data-ready="Python is running.">Python is starting, give it a few seconds.</span>
       <button id="restart">Start over</button>
       <a href="https://github.com/xxxxxxxxxx8/Django">Read the code</a>
     </div>
   </header>
   <main id="app" data-title="Paper Trail"></main>
+  <p id="state" role="status" data-wait="Python is still loading. Your request goes out as soon as it is ready.">Python is loading. You can look around meanwhile, changes work in a moment.</p>
   <aside id="toast" role="alert" hidden>
     <div><strong></strong><p></p></div>
     <button>Close</button>
