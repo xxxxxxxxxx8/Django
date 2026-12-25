@@ -15,6 +15,7 @@ find "$work/django" \( -name '*.mo' -o -name '*.po' \) ! -path '*/locale/en/*' -
 rm -rf "$work"/bin "$work"/django/contrib/gis "$work"/django/contrib/postgres "$work"/django/contrib/admin/static
 
 mkdir -p site/static
+cp web/preview.png site
 cp -r reports/static/reports site/static
 cp web/index.html web/style.css web/page.js web/worker.js site
 PYTHONPATH="$work" python3 -c 'import browser, json; print(json.loads(browser.answer("GET", "/", ""))["html"])' > site/first.html
