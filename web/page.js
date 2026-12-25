@@ -9,7 +9,7 @@ let current = location.hash.slice(1) || '/';
 let count = 0;
 
 // Runs inside the app's own frame. The frame has no origin, so messages are its only way out.
-function bridge(anchor) {
+function bridge(anchor, focus) {
   const tell = message => parent.postMessage(message, '*');
   addEventListener('click', event => {
     const link = event.target.closest?.('a[href]');
@@ -38,6 +38,14 @@ function bridge(anchor) {
   // A quick page can finish loading before its frame has a size, and until then there is nothing to scroll.
   const jump = () => document.getElementById(anchor)?.scrollIntoView();
   addEventListener('load', () => (innerHeight ? jump() : addEventListener('resize', jump, { once: true })));
+
+  // Keyboard users go on where the answer is, not at the top of the window.
+  if (focus) addEventListener('focus', () => {
+    const target = document.querySelector('[aria-invalid="true"]') ?? document.querySelector('h1');
+    if (!target || document.activeElement !== document.body) return;
+    if (target.tabIndex < 0) target.tabIndex = -1;
+    target.focus();
+  }, { once: true });
 }
 
 function ask(method, path, body) {
@@ -47,8 +55,8 @@ function ask(method, path, body) {
 }
 
 // The new page loads out of sight and then replaces the old one, so nothing flickers.
-function show(html, anchor = '') {
-  const script = `<script>(${bridge})(${JSON.stringify(anchor).replaceAll('<', '\\u003c')})</script>`;
+function show(html, anchor = '', focus = false) {
+  const script = `<script>(${bridge})(${JSON.stringify(anchor).replaceAll('<', '\\u003c')}, ${focus})</script>`;
   const page = html.replaceAll(/(href|src)="\/static\//g, `$1="${site}static/`);
   const old = [...holder.children];
   const next = document.createElement('iframe');
@@ -59,6 +67,7 @@ function show(html, anchor = '') {
   next.addEventListener('load', () => {
     old.forEach(frame => frame.remove());
     next.className = '';
+    if (focus) next.focus();
   }, { once: true });
   holder.append(next);
 }
@@ -96,7 +105,8 @@ async function visit(method, target, body = '', remember = true) {
     if (remember && reply.path !== current) history.pushState(null, '', `#${reply.path}`);
     current = reply.path;
   }
-  show(reply.html, anchor);
+  document.title = new DOMParser().parseFromString(reply.html, 'text/html').title;
+  show(reply.html, anchor, remember);
 }
 
 addEventListener('message', ({ data, source }) => {

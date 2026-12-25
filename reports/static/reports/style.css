@@ -134,9 +134,11 @@ button.link { padding: 0; border: 0; background: none; color: var(--link); font-
 .errorlist { margin: .25rem 0; padding: 0; list-style: none; color: var(--alarm); }
 
 :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+h1:focus { outline: none; }
 
 @media (max-width: 40rem) {
   h1 { font-size: 1.7rem; }
+  .stamp { float: none; width: fit-content; margin: 0 0 1.25rem; }
   thead { display: none; }
   tr { display: flex; flex-wrap: wrap; gap: 0 1rem; padding: .75rem 0; border-bottom: 1px solid var(--rule); }
   tbody tr:last-child { border-bottom: 0; }
