@@ -37,7 +37,7 @@ header p { margin: 0; font-weight: 600; }
 
 header div { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.25rem; }
 
-#address { font: .875rem ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+#address { font: .875rem ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
 
 #state { color: var(--soft); }
 
